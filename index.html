@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chania · Gassia & Ilia Turn 40</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --night: #0f0e0b;
+  --dark: #1c1914;
+  --card: #242018;
+  --border: #38332a;
+  --gold: #c9a84c;
+  --gold-light: #e2c46a;
+  --cream: #f0ead8;
+  --muted: #8a8070;
+  --text: #d4ccbc;
+  --olive: #7a8a5a;
+  --sea: #4a7a8a;
+  --terra: #c4714a;
+}
+html { scroll-behavior: smooth; }
+body { background: var(--night); color: var(--text); font-family: 'DM Sans', sans-serif; font-weight: 300; line-height: 1.7; }
+
+/* HERO */
+.hero {
+  min-height: 100vh; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+  padding: 60px 32px; position: relative; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 60%, #2a2010 0%, #0f0e0b 70%);
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(circle at 20% 20%, rgba(201,168,76,0.06) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(201,168,76,0.04) 0%, transparent 50%);
+}
+.hero-ornament { font-size: 24px; letter-spacing: 0.5em; margin-bottom: 28px; opacity: 0.5; animation: fadeUp 1s ease both; }
+.hero-tag { font-size: 11px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; animation: fadeUp 1s 0.1s ease both; }
+.hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(44px, 9vw, 88px); font-weight: 700; line-height: 1.05; color: var(--cream); margin-bottom: 20px; animation: fadeUp 1s 0.2s ease both; }
+.hero h1 em { font-style: italic; color: var(--gold-light); }
+.hero-intro { max-width: 600px; font-size: 15px; line-height: 1.85; color: var(--muted); margin-bottom: 48px; animation: fadeUp 1s 0.35s ease both; }
+.hero-intro strong { color: var(--cream); font-weight: 500; }
+.hero-dates { display: flex; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; animation: fadeUp 1s 0.5s ease both; }
+.hero-date { padding: 14px 28px; font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.hero-date span { display: block; font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 400; color: var(--cream); letter-spacing: 0; text-transform: none; margin-top: 2px; }
+.hero-date + .hero-date { border-left: 1px solid var(--border); }
+.scroll-hint { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--border); animation: pulse 2s infinite; }
+
+/* PAGE */
+.page { max-width: 780px; margin: 0 auto; padding: 80px 32px; }
+.section-label { font-size: 10px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+.section-title { font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 400; color: var(--cream); margin-bottom: 36px; padding-bottom: 18px; border-bottom: 1px solid var(--border); position: relative; }
+.section-title::after { content: ''; position: absolute; bottom: -1px; left: 0; width: 40px; height: 2px; background: var(--gold); }
+
+/* VILLA */
+.villa-block { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 28px 32px; margin-bottom: 80px; }
+.villa-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; flex-wrap: wrap; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+.villa-name { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--cream); margin-bottom: 4px; }
+.villa-meta { font-size: 13px; color: var(--muted); }
+.villa-link { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border: 1px solid var(--gold); border-radius: 4px; color: var(--gold); text-decoration: none; font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; transition: background 0.2s, color 0.2s; }
+.villa-link:hover { background: var(--gold); color: var(--night); }
+.villa-details { display: flex; gap: 32px; flex-wrap: wrap; }
+.villa-detail strong { display: block; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; font-weight: 500; }
+.villa-detail { font-size: 14px; color: var(--cream); }
+
+/* DAYS */
+.days-section { margin-bottom: 80px; }
+.day-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 16px; overflow: hidden; transition: border-color 0.2s; }
+.day-card:hover { border-color: rgba(201,168,76,0.25); }
+.day-header { display: grid; grid-template-columns: 72px 1fr auto; align-items: center; gap: 20px; padding: 22px 28px; cursor: pointer; user-select: none; }
+.day-num { font-family: 'Playfair Display', serif; }
+.day-num small { display: block; font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 400; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 1px; }
+.day-num strong { font-size: 20px; color: var(--gold); font-weight: 400; }
+.day-title-wrap .day-title { font-family: 'Playfair Display', serif; font-size: 19px; color: var(--cream); }
+.day-title-wrap .day-sub { font-size: 12px; color: var(--muted); margin-top: 1px; }
+.day-toggle { font-size: 22px; color: var(--border); transition: transform 0.3s, color 0.2s; line-height: 1; }
+.day-card.open .day-toggle { transform: rotate(45deg); color: var(--gold); }
+.day-body { display: none; padding: 0 28px 28px; border-top: 1px solid var(--border); }
+.day-card.open .day-body { display: block; }
+.slots { display: flex; flex-direction: column; gap: 20px; padding-top: 24px; }
+.slot { display: grid; grid-template-columns: 76px 1fr; gap: 16px; }
+.slot-time { font-size: 10px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); padding-top: 4px; }
+.slot-title { font-size: 15px; font-weight: 500; color: var(--cream); margin-bottom: 4px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.slot-title a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(201,168,76,0.35); transition: color 0.2s, border-color 0.2s; }
+.slot-title a:hover { color: var(--gold-light); border-bottom-color: var(--gold); }
+.slot-desc { font-size: 13px; color: var(--muted); line-height: 1.65; }
+.slot-note { display: block; font-size: 12px; color: var(--terra); margin-top: 6px; }
+.badge { display: inline-block; font-size: 10px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 7px; border-radius: 2px; flex-shrink: 0; }
+.b-activity { background: rgba(74,122,138,0.2); color: var(--sea); }
+.b-dinner  { background: rgba(201,168,76,0.15); color: var(--gold); }
+.b-free    { background: rgba(122,138,90,0.2); color: var(--olive); }
+.b-arrive  { background: rgba(196,113,74,0.2); color: var(--terra); }
+
+/* DIVIDER */
+.divider { display: flex; align-items: center; gap: 16px; margin: 72px 0; }
+.divider-line { flex: 1; height: 1px; background: var(--border); }
+.divider-dot { color: var(--gold); opacity: 0.4; font-size: 18px; }
+
+/* GUIDE */
+.guide-grid { display: flex; flex-direction: column; gap: 44px; }
+.guide-cat-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.guide-cat-icon { font-size: 18px; }
+.guide-cat-title { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--cream); }
+.guide-cat-line { flex: 1; height: 1px; background: var(--border); }
+.guide-items { display: flex; flex-direction: column; }
+.guide-item { padding: 16px 0; border-bottom: 1px solid var(--border); display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; }
+.guide-item:last-child { border-bottom: none; }
+.guide-item-name { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--cream); }
+.guide-item-name a { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; transition: color 0.2s, border-color 0.2s; }
+.guide-item-name a:hover { color: var(--gold-light); border-bottom-color: var(--gold); }
+.guide-tag { font-size: 10px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; white-space: nowrap; align-self: start; margin-top: 3px; }
+.t-gold { background: rgba(201,168,76,0.15); color: var(--gold); }
+.t-sea { background: rgba(74,122,138,0.15); color: var(--sea); }
+.t-olive { background: rgba(122,138,90,0.15); color: var(--olive); }
+.t-terra { background: rgba(196,113,74,0.15); color: var(--terra); }
+.guide-item-desc { font-size: 13px; color: var(--muted); line-height: 1.6; grid-column: 1 / -1; }
+
+/* TIPS */
+.tips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.tip-card { background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 20px; }
+.tip-icon { font-size: 20px; margin-bottom: 10px; }
+.tip-title { font-size: 13px; font-weight: 500; color: var(--cream); margin-bottom: 5px; }
+.tip-text { font-size: 12px; color: var(--muted); line-height: 1.65; }
+
+/* ANIMATIONS */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulse { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.6; } }
+
+/* RESPONSIVE */
+@media (max-width: 560px) {
+  .page { padding: 60px 20px; }
+  .hero-dates { flex-direction: column; }
+  .hero-date + .hero-date { border-left: none; border-top: 1px solid var(--border); }
+  .day-header { grid-template-columns: 60px 1fr auto; gap: 12px; padding: 18px 20px; }
+  .day-body { padding: 0 20px 24px; }
+  .slot { grid-template-columns: 60px 1fr; }
+  .tips-grid { grid-template-columns: 1fr; }
+  .villa-top { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-ornament">✦ ✦ ✦</div>
+  <p class="hero-tag">September 2026 · Chania, Crete, Greece</p>
+  <h1>Gassia & Ilia<br>Turn <em>Forty</em></h1>
+  <p class="hero-tag" style="margin-top:12px; margin-bottom:32px;">A birthday celebration 10 years in the making</p>
+  <p class="hero-intro">
+    You've officially survived four decades on this earth — career pivots, questionable haircuts, and at least three different opinions on whether carbs are the enemy. And what better way to mark the occasion than flying 10 people to a Greek island, renting a villa with a pool, and pretending you're all still 29?
+    <br><br>
+    <strong>This is the trip.</strong> Seven nights in Chania, Crete. Sun, sea, ancient Venetian streets, obscene amounts of fresh seafood, and a gorge hike that someone will definitely regret agreeing to. You're welcome.
+  </p>
+  <div class="hero-dates">
+    <div class="hero-date">Arrival<span>Sept 14</span></div>
+    <div class="hero-date">Nights<span>7</span></div>
+    <div class="hero-date">Guests<span>10</span></div>
+    <div class="hero-date">Departure<span>Sept 21</span></div>
+  </div>
+  <div class="scroll-hint">↓ scroll</div>
+</section>
+
+<div class="page">
+
+  <!-- WHERE WE'RE STAYING -->
+  <p class="section-label">Home base</p>
+  <h2 class="section-title">Where We're Staying</h2>
+  <div class="villa-block">
+    <div class="villa-top">
+      <div>
+        <div class="villa-name">🏡 Our Villa — Chania, Crete</div>
+        <div class="villa-meta">Private villa · 10 guests · Pool · Sept 14–21</div>
+      </div>
+      <a href="#" class="villa-link" onclick="return false;">📎 Link coming soon</a>
+    </div>
+    <div class="villa-details">
+      <div class="villa-detail"><strong>Check-in</strong>Sunday, September 14</div>
+      <div class="villa-detail"><strong>Check-out</strong>Sunday, September 21</div>
+      <div class="villa-detail"><strong>Guests</strong>10 people</div>
+      <div class="villa-detail"><strong>Location</strong>Chania Region, Crete</div>
+    </div>
+  </div>
+
+  <!-- ITINERARY -->
+  <div class="days-section">
+    <p class="section-label">Day by day</p>
+    <h2 class="section-title">The Itinerary</h2>
+
+    <!-- SEPT 14 -->
+    <div class="day-card open">
+      <div class="day-header" onclick="toggleDay(this)">
+        <div class="day-num"><small>Arrival</small><strong>Sept 14</strong></div>
+        <div class="day-title-wrap">
+          <div class="day-title">Arrival Day ✈️</div>
+          <div class="day-sub">Everyone lands. No one is expected to be functional.</div>
+        </div>
+        <div class="day-toggle">+</div>
+      </div>
+      <div class="day-body">
+        <div class="slots">
+          <div class="slot">
+            <div class="slot-time">All day</div>
+            <div>
+              <div class="slot-title"><span class="badge b-arrive">Arrival</span>Flights land, villa keys collected</div>
+              <div class="slot-desc">Everyone makes their way to the villa on their own schedule. The only rule: be there by sunset. Coordinate airport transfers in the group chat — a minivan will be needed for luggage.</div>
+            </div>
+          </div>
+          <div class="slot">
+            <div class="slot-time">Evening</div>
+            <div>
+              <div class="slot-title"><span class="badge b-free">Settle in</span>Pool, first drinks, villa exploration</div>
+              <div class="slot-desc">Crack open something cold, argue about who gets the best room (first to arrive, first to choose), and ease into the trip. No agenda tonight.</div>
+            </div>
+          </div>
+          <div class="slot">
+            <div class="slot-time">Dinner</div>
+            <div>
+              <div class="slot-title"><span class="badge b-dinner">🍽 Dinner</span>Casual at the villa or local taverna</div>
+              <div class="slot-desc">Keep it low-key on arrival night. Cook at the villa or find a neighbourhood spot. Save the big restaurant nights for when everyone has recovered from travel.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEPT 15 -->
+    <div class="day-card">
+      <div class="day-header" onclick="toggleDay(this)">
+        <div class="day-num"><small>Day 1</small><strong>Sept 15</strong></div>
+        <div class="day-title-wrap">
+          <div class="day-title">Old Town Chania & The Harbour 🏛️</div>
+          <div class="day-sub">Get your bearings, fall in love with the city</div>
+        </div>
+        <div class="day-toggle">+</div>
+      </div>
+      <div class="day-body">
+        <div class="slots">
+          <div class="slot">
+            <div class="slot-time">Morning</div>
+            <div>
+              <div class="slot-title"><span class="badge b-free">☕ Coffee</span><a href="https://ntourountous.gr/en/" target="_blank">Ntourountous Bakery</a> — 1866 Square</div>
+              <div class="slot-desc">Multi-award-winning bakery in the centre of town. Pistachio croissants, sfakian pies, incredible pastries and proper Greek coffee. Get there early before the best stuff sells out.</div>
+            </div>
+          </div>
+          <div class="slot">
+            <div class="slot-time">Mid-morning</div>
+            <div>
+              <div class="slot-title"><span class="badge b-activity">Activity</span>Old Venetian Harbour & Lighthouse walk</div>
+              <div class="slot-desc">Walk the harbour walls out to the Egyptian lighthouse — one of the most beautiful harbour walks in Europe. Wander the narrow backstreets of the Old Town. Allow 2–3 hours to get properly lost.</div>
+            </div>
+          </div>
+          <div class="slot">
+            <div class="slot-time">Afternoon</div>
+            <div>
+              <div class="slot-title"><span class="badge b-activity">Activity</span>Archaeological Museum of Chania</div>
+              <div class="slot-desc">A brilliant modern museum covering 5,000 years of Cretan history. Well laid out with English descriptions. The rooftop café has gorgeous views. €15pp, ~2 hours.</div>
+            </div>
+          </div>
+          <div class="slot">
+            <div class="slot-time">Dinner</div>
+            <div>
+              <div class="slot-title"><span class="badge b-dinner">🍽 Dinner</span><a href="https://www.monasteryestate.com/mones-menu/" target="_blank">MonEs</a> — Fine dining, Venetian mansion</div>
+              <div class="slot-desc">The finest dining in Chania — elevated Cretan cuisine, impeccable service, an atmosphere unlike anywhere else. The perfect first big dinner of the trip.
+                <span class="slot-note">⚠️ Reserve well in advance. Closed Sundays.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEPT 16 -->
+    <div class="day-card">
+      <div class="day-header" onclick="toggleDay(this)">
+        <div class="day-num"><small>Day 2</small><strong>Sept 16</strong></div>
+        <div class="day-title-wrap">
+          <div class="day-title">Private Boat — Balos & Gramvousa ⛵</div>
+          <div class="day-sub">The highlight of the trip. Do not miss this.</div>
+        </div>
+        <div class="day-toggle">+</div>
+      </div>
+      <div class="day-body">
+        <div class="slots">
+          <div class="slot">
+            <div class="slot-time">8:00 AM</div>
+            <div>
+              <div class="slot-title"><span class="badge b-activity">Full Day</span><a href="https://seazetheday.gr/" target="_blank">SEAze The Day</a> — Private Charter for 10</div>
+              <div class="slot-desc">Depart early from Chania Old Harbour. Balos Lagoon (one of the most surreal turquoise lagoons in Europe), Gramvousa Castle fortress, sea caves, hidden beaches. Snorkelling gear, drinks and snacks included. Book directly for a group quote at seazetheday.gr
+                <span class="slot-note">💰 Est. €1,200–1,800 total (€120–180pp)</span>
+              </div>
+            </div>
+          </div>
+          <div class="slot">
+            <div class="slot-time">Evening</div>
+            <div>
+              <div class="slot-title"><span class="badge b-free">Rest</span>Villa, rinse off, decompress</div>
+              <div class="slot-desc">You've been on a boat all day. Everyone is salty, sun-kissed and very happy. Give people time to shower before dinner.</div>
+            </div>
+          </div>
+          <div class="slot">
+            <div class="slot-time">Dinner</div>
+            <div>
+              <div class="slot-title"><span class="badge b-dinner">🍽 Dinner</span><a href="https://www.greeka.com/crete/chania/eat-drink/restaurants/town/carte-postale/" target="_blank">Carte Postale</a> — Rooftop, views & cocktails</div>
+              <div class="slot-desc">Rooftop restaurant in the Profitis Ilias hills with panoramic views over Chania and the sea. Mediterranean menu, excellent wines and cocktails. Perfect after a day on the water.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEPT 17 — BIRTHDAY -->
+    <div class="day-card">
+      <div class="day-header" onclick="toggleDay(this)">
+        <div class="day-num"><small>Day 3</small><strong>Sept 17</strong></div>
+        <div class="day-title-wrap">
+          <div class="day-title">🎂 THE Birthday Day — Beach Club</div>
+          <div class="day-sub">Gassia & Ilia officially enter their 40s. In style.</div>
+        </div>
+        <div class="day-toggle">+</div>
+      </div>
+      <div class="day-body">
+        <div class="slots">
+          <div class="slot">
+            <div class="slot-time">Morning</div>
+            <div>
+              <div class="slot-title"><span class="badge b-free">🥂 Brunch</span>Birthday breakfast at the villa</div>
+              <div class="slot-desc">Champagne before noon is legal when it's your 40th. Someone is in charge of organising this. Figure it out.</div>
+            </div>
+          </div>
+          <div class="slot">
+            <div class="slot-time">11 AM – 6 PM</div>
+            <div>
+              <div class="slot-title"><span class="badge b-activity">Beach Club</span><a href="https://sohoro-chania.gr/" target="_blank">Sohoro Beach Club</a> — Platanias</div>
+              <div class="slot-desc">Infinity pool, private cabanas under the palms, signature cocktails and excellent food. Book the private poolside lounge for the group via WhatsApp: +30 693 696 2590. DJs, beach service, the works.
+                <span class="slot-note">💰 Budget €800–1,200 for the group (food + drinks + cabana)</span>
+              </div>
+            </div>
+          </div>
+          <div class="slot">
+            <div class="slot-time">Dinner</div>
+            <div>
+              <div class="slot-title"><span class="badge b-dinner">🍽 Birthday Dinner</span><a href="https://www.greeka.com/crete/chania/eat-drink/restaurants/kaliviani/gramvousa/" target="_blank">Gramvousa Restaurant</a> — Garden fine dining</div>
+              <div class="slot-desc">Fine dining with traditional Cretan flavours in a beautiful lush garden in Kaliviani. Enchanting, atmospheric, and special — the perfect setting for the birthday dinner. Reserve the garden for the group.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEPT 18 -->
+    <div class="day-card">
+      <div class="day-header" onclick="toggleDay(this)">
+        <div class="day-num"><small>Day 4</small><strong>Sept 18</strong></div>
+        <div class="day-title-wrap">
+          <div class="day-title">Samaria Gorge Hike 🏔️</div>
+          <div class="day-sub">Europe's longest gorge. Someone will complain. It's fine.</div>
+        </div>
+        <div class="day-toggle">+</div>
+      </div>
+      <div class="day-body">
+        <div class="slots">
+          <div class="slot">
+            <div class="slot-time">6:30 AM</div>
+            <div>
+              <div class="slot-title"><span class="badge b-activity">Early Start</span>Private guided transfer to Omalos</div>
+              <div class="slot-desc">Yes, this is early. Yes, it's worth it. Hire a private guide and coach for the group. Book via cretetravel.com (~€108pp for 10). Bring proper shoes, 2L water each, snacks and sunscreen.</div>
+            </div>
+          </div>
+          <div class="slot">
+            <div class="slot-time">7 AM – 4 PM</div>
+            <div>
+              <div class="slot-title"><span class="badge b-activity">Hike</span>Samaria Gorge — 16km through the White Mountains</div>
+              <div class="slot-desc">Dramatic limestone cliffs, wild Kri-Kri goats, the famous Iron Gates (only 3m wide), finishing at Agia Roumeli on the Libyan Sea for a swim and lunch before the ferry back. Mostly downhill. Still hard. Absolutely spectacular.
+                <span class="slot-note">💰 ~€108pp guide + ~€25pp ferry & entrance = ~€1,330 total</span>
+              </div>
+            </div>
+          </div>
+          <div class="slot">
+            <div class="slot-time">Late afternoon</div>
+            <div>
+              <div class="slot-title"><span class="badge b-free">Spa</span><a href="http://www.thetannerieshotel.gr/" target="_blank">The Tanneries Hotel & Spa</a></div>
+              <div class="slot-desc">Book group treatments after the hike — hammam, massages, indoor pool with sea views. Exactly what destroyed legs need. Budget €70–100pp for treatments.</div>
+            </div>
+          </div>
+          <div class="slot">
+            <div class="slot-time">Dinner</div>
+            <div>
+              <div class="slot-title"><span class="badge b-dinner">🍽 Dinner</span><a href="https://www.greeka.com/crete/chania/eat-drink/restaurants/town/tholos/" target="_blank">Tholos</a> — Old Town, classic Cretan</div>
+              <div class="slot-desc">After 16km, keep it warm and simple. Tholos is tucked behind the Cathedral in the Old Town — charming, authentic and exactly what you want after a day on the gorge.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEPT 19 -->
+    <div class="day-card">
+      <div class="day-header" onclick="toggleDay(this)">
+        <div class="day-num"><small>Day 5</small><strong>Sept 19</strong></div>
+        <div class="day-title-wrap">
+          <div class="day-title">Winery & Free Day 🍷</div>
+          <div class="day-sub">Culture, wine, and doing absolutely nothing</div>
+        </div>
+        <div class="day-toggle">+</div>
+      </div>
+      <div class="day-body">
+        <div class="slots">
+          <div class="slot">
+            <div class="slot-time">Morning</div>
+            <div>
+              <div class="slot-title"><span class="badge b-free">Free</span>Sleep in, villa pool, recover</div>
+              <div class="slot-desc">After the gorge, no one is required to be anywhere before noon. Unstructured morning. Villa pool, reading, coffee, complaining about your legs — all valid.</div>
+            </div>
+          </div>
+          <div class="slot">
+            <div class="slot-time">Afternoon</div>
+            <div>
+              <div class="slot-title"><span class="badge b-activity">Activity</span>Manousakis Winery — Private tasting</div>
+              <div class="slot-desc">One of Crete's finest wineries in the Vamos hills. Private tasting for the group with food pairings — Rhône varieties grown in the White Mountain foothills. Contact directly to arrange.
+                <span class="slot-note">💰 ~€300–500 for the group</span>
+              </div>
+            </div>
+          </div>
+          <div class="slot">
+            <div class="slot-time">Dinner</div>
+            <div>
+              <div class="slot-title"><span class="badge b-dinner">🍽 Dinner</span><a href="https://www.greeka.com/crete/chania/eat-drink/restaurants/town/boheme/" target="_blank">Boheme</a> — Old Port, relaxed & cosmopolitan</div>
+              <div class="slot-desc">Steps from the Old Port, under a huge plane tree. Cretan dishes with a modern twist, excellent cocktails and a relaxed vibe. A great non-touristy night out after a day of wine.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEPT 20 -->
+    <div class="day-card">
+      <div class="day-header" onclick="toggleDay(this)">
+        <div class="day-num"><small>Day 6</small><strong>Sept 20</strong></div>
+        <div class="day-title-wrap">
+          <div class="day-title">Falasarna Beach & Last Big Dinner 🌅</div>
+          <div class="day-sub">One of Crete's most beautiful beaches. Savour it.</div>
+        </div>
+        <div class="day-toggle">+</div>
+      </div>
+      <div class="day-body">
+        <div class="slots">
+          <div class="slot">
+            <div class="slot-time">Morning</div>
+            <div>
+              <div class="slot-title"><span class="badge b-activity">Activity</span>Falasarna Beach — West Crete</div>
+              <div class="slot-desc">45 minutes west of Chania, Falasarna is one of the most spectacular beaches in all of Greece — wild pink-gold sands, crystal blue water, dramatic sunsets and far fewer crowds. Bring snacks, water and a sun umbrella.</div>
+            </div>
+          </div>
+          <div class="slot">
+            <div class="slot-time">Afternoon</div>
+            <div>
+              <div class="slot-title"><span class="badge b-free">Free</span>Last swim of the trip</div>
+              <div class="slot-desc">Nowhere to be. Nothing to do. This is it.</div>
+            </div>
+          </div>
+          <div class="slot">
+            <div class="slot-time">Dinner</div>
+            <div>
+              <div class="slot-title"><span class="badge b-dinner">🍽 Farewell Dinner</span><a href="http://www.tomaridaki.gr/" target="_blank">To Maridaki</a> — Legendary fish taverna</div>
+              <div class="slot-desc">The best seafood dinner in Chania. Open kitchen where the day's catch is shown before it hits the grill. Order the prawn fry, mussel saganaki, fried calamari and whatever whole fish is on the slab. The perfect last night.
+                <span class="slot-note">⚠️ Closed Sundays — book ahead.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEPT 21 -->
+    <div class="day-card">
+      <div class="day-header" onclick="toggleDay(this)">
+        <div class="day-num"><small>Day 7</small><strong>Sept 21</strong></div>
+        <div class="day-title-wrap">
+          <div class="day-title">Departure Day ✈️</div>
+          <div class="day-sub">The trip is over. You are not ready.</div>
+        </div>
+        <div class="day-toggle">+</div>
+      </div>
+      <div class="day-body">
+        <div class="slots">
+          <div class="slot">
+            <div class="slot-time">Morning</div>
+            <div>
+              <div class="slot-title"><span class="badge b-free">☕ Last coffee</span><a href="https://www.greeka.com/crete/chania/eat-drink/cafe/town/the-ginger-concept/" target="_blank">The Ginger Concept</a> or <a href="https://ntourountous.gr/en/" target="_blank">Ntourountous</a></div>
+              <div class="slot-desc">One last coffee in the Old Town. One last pastry. One last look at the Venetian harbour. Try not to cry. (Or don't try — it's fine.)</div>
+            </div>
+          </div>
+          <div class="slot">
+            <div class="slot-time">Afternoon</div>
+            <div>
+              <div class="slot-title"><span class="badge b-arrive">Check-out</span>Villa checkout & airport transfers</div>
+              <div class="slot-desc">Coordinate transfers based on flight times. Chania Airport (CHQ) is ~15–20 min from the Old Town. Don't leave anything at the villa. Don't forget raki in your carry-on isn't allowed.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end days -->
+
+  <!-- DIVIDER -->
+  <div class="divider"><div class="divider-line"></div><div class="divider-dot">✦</div><div class="divider-line"></div></div>
+
+  <!-- RESTAURANT GUIDE -->
+  <p class="section-label">Where to eat & drink</p>
+  <h2 class="section-title">The Food & Drink Guide</h2>
+
+  <div class="guide-grid">
+
+    <div class="guide-category">
+      <div class="guide-cat-header"><div class="guide-cat-icon">🕯️</div><div class="guide-cat-title">Fine Dining</div><div class="guide-cat-line"></div></div>
+      <div class="guide-items">
+        <div class="guide-item">
+          <div class="guide-item-name"><a href="https://www.monasteryestate.com/mones-menu/" target="_blank">MonEs</a></div>
+          <div class="guide-tag t-gold">Special occasion</div>
+          <div class="guide-item-desc">The finest dining in Chania — a beautifully restored Venetian mansion with elevated Cretan cuisine and impeccable service. Reserve well in advance. Closed Sundays.</div>
+        </div>
+        <div class="guide-item">
+          <div class="guide-item-name"><a href="https://www.greeka.com/crete/chania/eat-drink/restaurants/town/tholos/" target="_blank">Tholos</a></div>
+          <div class="guide-tag t-gold">Old Town</div>
+          <div class="guide-item-desc">Charming spot behind the Cathedral in the narrow Old Town streets. Classic Greek and Cretan cuisine in a lovely, characterful setting.</div>
+        </div>
+        <div class="guide-item">
+          <div class="guide-item-name"><a href="https://www.greeka.com/crete/chania/eat-drink/restaurants/kaliviani/gramvousa/" target="_blank">Gramvousa</a></div>
+          <div class="guide-tag t-gold">Garden dining</div>
+          <div class="guide-item-desc">Fine dining with traditional Cretan flavours in a beautiful lush garden in Kaliviani. Authentic hospitality in an enchanting setting.</div>
+        </div>
+        <div class="guide-item">
+          <div class="guide-item-name"><a href="https://www.greeka.com/crete/chania/eat-drink/restaurants/town/carte-postale/" target="_blank">Carte Postale</a></div>
+          <div class="guide-tag t-gold">Views & cocktails</div>
+          <div class="guide-item-desc">Rooftop restaurant with panoramic views over Chania and the sea. Mediterranean menu, excellent wines and cocktails. Perfect at sunset.</div>
+        </div>
+        <div class="guide-item">
+          <div class="guide-item-name"><a href="http://www.tomaridaki.gr/" target="_blank">To Maridaki</a></div>
+          <div class="guide-tag t-gold">Best seafood</div>
+          <div class="guide-item-desc">The legendary fish taverna of Chania. Open kitchen, catch shown before cooking. Order the prawn fry, mussel saganaki and whatever whole fish is on the slab. Closed Sundays.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="guide-category">
+      <div class="guide-cat-header"><div class="guide-cat-icon">🫒</div><div class="guide-cat-title">Lunch & Casual</div><div class="guide-cat-line"></div></div>
+      <div class="guide-items">
+        <div class="guide-item">
+          <div class="guide-item-name"><a href="https://www.greeka.com/crete/chania/eat-drink/restaurants/town/boheme/" target="_blank">Boheme</a></div>
+          <div class="guide-tag t-sea">All-day</div>
+          <div class="guide-item-desc">Steps from the Old Port under a huge plane tree. Cretan dishes with a modern twist, great cocktails. Brunch by day, dinner by night. Non-touristy and very good.</div>
+        </div>
+        <div class="guide-item">
+          <div class="guide-item-name"><a href="https://www.tripadvisor.com/Restaurant_Review-g189415-d12911130-Reviews-Thraka-Chania_Town_Chania_Prefecture_Crete.html" target="_blank">Thraka</a></div>
+          <div class="guide-tag t-sea">Local favourite</div>
+          <div class="guide-item-desc">The locals' pick for souvlaki and gyros — fresh, fast and absurdly good value. Two locations in town. The perfect quick lunch. €5–10pp.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="guide-category">
+      <div class="guide-cat-header"><div class="guide-cat-icon">🍸</div><div class="guide-cat-title">Cocktails & Bars</div><div class="guide-cat-line"></div></div>
+      <div class="guide-items">
+        <div class="guide-item">
+          <div class="guide-item-name"><a href="https://www.greeka.com/crete/chania/eat-drink/bars/town/charles-monastery/" target="_blank">Charles Monastery</a></div>
+          <div class="guide-tag t-terra">Open-air bar</div>
+          <div class="guide-item-desc">Large open-air café-bar in the Old Town, inside a grand Venetian-feeling space. Premium drinks and spirits in a beautiful atmospheric setting.</div>
+        </div>
+        <div class="guide-item">
+          <div class="guide-item-name"><a href="https://www.greeka.com/crete/chania/eat-drink/bars/town/bras-de-freres/" target="_blank">Bras de Frères</a></div>
+          <div class="guide-tag t-terra">Craft cocktails</div>
+          <div class="guide-item-desc">Near the Old Harbour, in a renovated building with warm vintage interiors. Exquisite creative cocktails and a curated drinks menu. One of Chania's most beloved bars.</div>
+        </div>
+        <div class="guide-item">
+          <div class="guide-item-name"><a href="https://www.greeka.com/crete/chania/eat-drink/bars/town/synagogi/" target="_blank">Synagogi</a></div>
+          <div class="guide-tag t-terra">Iconic</div>
+          <div class="guide-item-desc">An open-air bar set inside the ruins of the old Jewish synagogue on Kondilaki Street. Mysterious, atmospheric and unlike anywhere else. Essential sundowner spot.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="guide-category">
+      <div class="guide-cat-header"><div class="guide-cat-icon">☕</div><div class="guide-cat-title">Coffee & Bakeries</div><div class="guide-cat-line"></div></div>
+      <div class="guide-items">
+        <div class="guide-item">
+          <div class="guide-item-name"><a href="https://www.greeka.com/crete/chania/eat-drink/cafe/town/the-ginger-concept/" target="_blank">The Ginger Concept</a></div>
+          <div class="guide-tag t-olive">All-day café</div>
+          <div class="guide-item-desc">All-day café and wine bar in the heart of the Old Town. Breakfast, brunch, lunch and dinner with a thoughtful unfussy menu. Great for a relaxed morning coffee.</div>
+        </div>
+        <div class="guide-item">
+          <div class="guide-item-name"><a href="https://ntourountous.gr/en/" target="_blank">Ntourountous Bakery</a></div>
+          <div class="guide-tag t-olive">Bakery & brunch</div>
+          <div class="guide-item-desc">Multi-award-winning bakery on 1866 Square. Pistachio croissants, sfakian pies, incredible pastries and excellent coffee. Also sells organic Cretan products to take home.</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end guide-grid -->
+
+  <!-- DIVIDER -->
+  <div class="divider"><div class="divider-line"></div><div class="divider-dot">✦</div><div class="divider-line"></div></div>
+
+  <!-- NEED TO KNOW -->
+  <p class="section-label">Before you go</p>
+  <h2 class="section-title">Need to Know</h2>
+
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-icon">✈️</div>
+      <div class="tip-title">Getting There</div>
+      <div class="tip-text">Fly into Chania Airport (CHQ). ~15–20 min to the old town. For a group of 10, pre-book a minivan transfer — taxis won't fit everyone.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🚗</div>
+      <div class="tip-title">Getting Around</div>
+      <div class="tip-text">Rent 2–3 cars between the group. Crete requires a car for beaches, wineries and day trips. Parking in the Old Town is tight — park outside and walk in.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">💶</div>
+      <div class="tip-title">Money</div>
+      <div class="tip-text">Euro (€). Most restaurants take cards but carry some cash for smaller tavernas, beach bars and market stalls. ATMs everywhere in the Old Town.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🌡️</div>
+      <div class="tip-title">Weather in September</div>
+      <div class="tip-text">Perfect. Around 26–28°C, warm sea, light crowds. Occasional afternoon wind (Meltemi) but nothing that ruins a beach day. Best month to visit.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">📱</div>
+      <div class="tip-title">Reservations</div>
+      <div class="tip-text">Book MonEs, Gramvousa and To Maridaki as soon as possible — tables for 10 in September go fast. Sohoro beach club via WhatsApp.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🥾</div>
+      <div class="tip-title">For the Gorge</div>
+      <div class="tip-text">Proper shoes with grip (not sandals). 2L water each, a snack, sunscreen and a light layer for early morning mountain air. It's 16km — take it seriously.</div>
+    </div>
+  </div>
+
+</div><!-- end page -->
+
+<script>
+function toggleDay(header) {
+  header.closest('.day-card').classList.toggle('open');
+}
+</script>
+</body>
+</html>
